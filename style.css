@@ -1,0 +1,379 @@
+/* ============================= */
+/* RESET E CONFIGURAÇÕES GERAIS */
+/* ============================= */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --primary: #ff2e63;
+  --primary-soft: #ffd1dc;
+  --background-start: #ffe6ec;
+  --background-end: #ffd1dc;
+
+  --text-dark: #333;
+  --text-soft: #666;
+
+  --shadow-soft: 0 10px 30px rgba(0, 0, 0, 0.1);
+  --shadow-medium: 0 15px 40px rgba(0, 0, 0, 0.15);
+  --shadow-strong: 0 25px 60px rgba(0, 0, 0, 0.25);
+
+  --radius: 14px;
+}
+
+/* ============================= */
+/* BODY */
+/* ============================= */
+
+body {
+  font-family: "Segoe UI", sans-serif;
+
+  background: linear-gradient(
+    135deg,
+    var(--background-start),
+    var(--background-end)
+  );
+
+  color: var(--text-dark);
+
+  min-height: 100vh;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* ============================= */
+/* HEADER */
+/* ============================= */
+
+.hero {
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.hero h1 {
+  font-size: 42px;
+  color: var(--primary);
+  margin-bottom: 10px;
+}
+
+.hero p {
+  font-size: 18px;
+  color: var(--text-soft);
+}
+
+/* ============================= */
+/* LAYOUT PRINCIPAL */
+/* ============================= */
+
+main {
+  width: 90%;
+  max-width: 900px;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* ============================= */
+/* MAPA */
+/* ============================= */
+
+.map-section {
+  margin-top: 20px;
+}
+
+.map-container {
+  position: relative;
+
+  border-radius: var(--radius);
+
+  overflow: hidden;
+
+  box-shadow: var(--shadow-strong);
+}
+
+.map-image {
+  width: 100%;
+  display: block;
+}
+
+/* ============================= */
+/* PINS (CORAÇÕES) */
+/* ============================= */
+
+.pin {
+  position: absolute;
+
+  width: 18px;
+  height: 18px;
+
+  background: var(--primary);
+
+  transform: rotate(45deg);
+
+  cursor: pointer;
+
+  transition: transform 0.2s ease;
+
+  animation: float 2.5s ease-in-out infinite;
+}
+
+.pin:hover {
+  transform: rotate(45deg) scale(1.2);
+}
+
+.pin::before,
+.pin::after {
+  content: "";
+
+  position: absolute;
+
+  width: 18px;
+  height: 18px;
+
+  background: var(--primary);
+
+  border-radius: 50%;
+}
+
+.pin::before {
+  top: -9px;
+  left: 0;
+}
+
+.pin::after {
+  left: -9px;
+  top: 0;
+}
+
+@keyframes float {
+  0% {
+    transform: translateY(0) rotate(45deg);
+  }
+  50% {
+    transform: translateY(-6px) rotate(45deg);
+  }
+  100% {
+    transform: translateY(0) rotate(45deg);
+  }
+}
+
+/* ============================= */
+/* MODAL */
+/* ============================= */
+
+.modal {
+  position: fixed;
+
+  top: 0;
+  left: 0;
+
+  width: 100%;
+  height: 100%;
+
+  background: rgba(0, 0, 0, 0.6);
+
+  backdrop-filter: blur(6px);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 20px;
+
+  z-index: 1000;
+}
+
+.hidden {
+  display: none;
+}
+
+/* ============================= */
+/* MODAL CONTENT */
+/* ============================= */
+
+.modal-content {
+  position: relative;
+
+  background: white;
+
+  padding: 30px;
+
+  border-radius: var(--radius);
+
+  width: 100%;
+  max-width: 500px;
+
+  text-align: center;
+
+  box-shadow: var(--shadow-medium);
+
+  animation: modalFade 0.35s ease;
+}
+
+@keyframes modalFade {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.modal-content img{
+
+width:180px;
+height:180px;
+
+border-radius:50%;
+
+object-fit:cover;
+
+display:block;
+margin:20px auto;
+
+box-shadow:0 10px 25px rgba(0,0,0,0.2);
+
+}
+
+
+/* ============================= */
+/* TEXTO DO MODAL */
+/* ============================= */
+
+.date {
+  color: var(--primary);
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+/* ============================= */
+/* BOTÃO FECHAR */
+/* ============================= */
+
+#closeModal {
+  position: absolute;
+
+  top: 15px;
+  right: 15px;
+
+  border: none;
+  background: none;
+
+  font-size: 22px;
+
+  cursor: pointer;
+
+  color: var(--text-soft);
+
+  transition: 0.2s;
+}
+
+#closeModal:hover {
+  transform: scale(1.2);
+  color: var(--primary);
+}
+
+/* ============================= */
+/* BOTÃO GOOGLE MAPS */
+/* ============================= */
+
+.maps-btn {
+  display: inline-block;
+
+  margin-top: 15px;
+
+  padding: 10px 18px;
+
+  background: var(--primary);
+
+  color: white;
+
+  text-decoration: none;
+
+  border-radius: 8px;
+
+  font-weight: bold;
+
+  transition: 0.25s;
+}
+
+.maps-btn:hover {
+  transform: scale(1.05);
+
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.25);
+}
+
+/* ============================= */
+/* TIMELINE */
+/* ============================= */
+
+.timeline {
+  margin-top: 40px;
+
+  padding: 30px;
+
+  background: white;
+
+  border-radius: var(--radius);
+
+  box-shadow: var(--shadow-soft);
+}
+
+.timeline h2 {
+  margin-bottom: 20px;
+  color: var(--primary);
+}
+
+#timelineList {
+  list-style: none;
+}
+
+#timelineList li {
+  padding: 10px 0;
+
+  border-bottom: 1px solid #eee;
+
+  font-size: 16px;
+}
+
+/* ============================= */
+/* FOOTER */
+/* ============================= */
+
+footer {
+  margin-top: 40px;
+
+  padding: 30px;
+
+  text-align: center;
+
+  color: var(--text-soft);
+}
+
+/* ============================= */
+/* RESPONSIVIDADE */
+/* ============================= */
+
+@media (max-width: 600px) {
+  .hero h1 {
+    font-size: 32px;
+  }
+
+  .modal-content {
+    padding: 20px;
+  }
+
+  .timeline {
+    padding: 20px;
+  }
+}
